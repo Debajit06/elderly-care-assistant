@@ -1,0 +1,15 @@
+graph TD
+    Start((User Input)) --> SC[Security Checkpoint Node]
+    
+    SC -- Detects PII / Injection --> Block[Reject Request]
+    SC -- Clean Input --> CR[Coordinate Request Node]
+    
+    CR -- Detects Emergency/Alert --> HITL[Needs Approval Node]
+    HITL --> HA[Handle Approval Node]
+    HA -- Caregiver Approves --> LLM[Orchestrator Agent Node]
+    HA -- Caregiver Rejects --> Reject[Reject Request]
+    
+    CR -- Safe Request --> LLM[Orchestrator Agent Node]
+    
+    LLM --> GR[Generate Response Node]
+    GR --> End((Final Output))
